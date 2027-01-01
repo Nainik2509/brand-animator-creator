@@ -2,8 +2,18 @@
 
 > A local video studio for Apple Silicon Macs. One command, `./studio`, runs Wan 2.2, ComfyUI, Blender, Manim, Three.js, HyperFrames and FFmpeg to make vertical brand reels and promo videos.
 
-## Docs
+## Start here
 
 - [README](https://github.com/Nainik2509/brand-animator-creator/blob/main/README.md): what it does, how to install it, which tool to use, common questions
-- [Tool guide](https://github.com/Nainik2509/brand-animator-creator/blob/main/docs/tools.md): settings, limits and combinations for each tool
+- [Publishing checklist](https://github.com/Nainik2509/brand-animator-creator/blob/main/docs/publishing.md): titles, captions and structured data for each video
 - [Settings](https://github.com/Nainik2509/brand-animator-creator/blob/main/studio.env): pinned versions, paths and video specification
+
+## Tool guides
+
+- [Wan 2.2](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/wan/README.md): cinematic clips from text or an image
+- [ComfyUI](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/comfyui/README.md): keyframe images with FLUX and SDXL
+- [Blender](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/blender/README.md): exact product shots on a 3D film set
+- [Manim](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/manim/README.md): maths, charts and concept animation
+- [Three.js](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/threejs/README.md): interactive 3D in the browser
+- [HyperFrames](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/hyperframes/README.md): titles and motion graphics from HTML
+- [FFmpeg](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/ffmpeg/README.md): joining clips, sound mix and final export

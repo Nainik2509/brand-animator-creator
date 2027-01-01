@@ -6,16 +6,16 @@ Brand Animator Creator is a local video studio for Apple Silicon Macs. It turns 
 
 | You need | Use | Command |
 | --- | --- | --- |
-| A cinematic clip from a text prompt | Wan 2.2 | `./studio wan --prompt "..." --out clip.mp4` |
-| A still image that starts moving | Wan 2.2 with `--image` | `./studio wan --image still.png --prompt "..." --out clip.mp4` |
-| A keyframe or background image | ComfyUI with FLUX or SDXL | `./studio comfyui image --prompt "..." --out still.png` |
-| A real product shot in a 3D film set | Blender | `./studio blender --model product.glb --out shot.mp4` |
-| A chart, formula or concept explained | Manim | `./studio manim scene.py SceneName clip.mp4` |
-| 3D that people can drag and rotate | Three.js | `./studio threejs live` |
-| Titles, captions, prices and logos | HyperFrames | `./studio hyperframes render my-title -o title.mp4` |
-| The finished reel with sound | FFmpeg | `./studio ffmpeg --video a.mp4 --video b.mp4 --voice voice.wav --out reel.mp4` |
+| A cinematic clip from a text prompt | [Wan 2.2](tools/wan/README.md) | `./studio wan --prompt "..." --out clip.mp4` |
+| A still image that starts moving | [Wan 2.2](tools/wan/README.md) with `--image` | `./studio wan --image still.png --prompt "..." --out clip.mp4` |
+| A keyframe or background image | [ComfyUI](tools/comfyui/README.md) with FLUX or SDXL | `./studio comfyui image --prompt "..." --out still.png` |
+| A real product shot in a 3D film set | [Blender](tools/blender/README.md) | `./studio blender --model product.glb --out shot.mp4` |
+| A chart, formula or concept explained | [Manim](tools/manim/README.md) | `./studio manim scene.py SceneName clip.mp4` |
+| 3D that people can drag and rotate | [Three.js](tools/threejs/README.md) | `./studio threejs live` |
+| Titles, captions, prices and logos | [HyperFrames](tools/hyperframes/README.md) | `./studio hyperframes render my-title -o title.mp4` |
+| The finished reel with sound | [FFmpeg](tools/ffmpeg/README.md) | `./studio ffmpeg --video a.mp4 --video b.mp4 --voice voice.wav --out reel.mp4` |
 
-The [tool guide](docs/tools.md) covers settings, limits and how to combine them.
+Each link opens that tool's guide: when to use it, commands, limits, and what comes before and after it. If the product, logo, price or text must be exact, choose Blender, Three.js or HyperFrames, not an AI model.
 
 ## How do I install it?
 
@@ -37,6 +37,7 @@ cd brand-animator-creator
 3. Render each scene to its own clip.
 4. Add titles and captions with HyperFrames.
 5. Join the clips and mix voice and music with `./studio ffmpeg`.
+6. Publish with the [publishing checklist](docs/publishing.md).
 
 The final file is 1080×1920 at 30 fps, H.264, with 48 kHz stereo sound at about -14 LUFS. Change these values in [`studio.env`](studio.env).
 
@@ -61,12 +62,12 @@ Wan 2.2, FastMetal-5B and FLUX.2 klein 4B are released under Apache 2.0, which a
 ## Project layout
 
 ```text
-studio          One command for every tool
-.nvmrc          Node LTS version
-studio.env      Paths, pinned versions and video settings
-setup.sh        Installs everything
-doctor.sh       Checks the installation
-tools/<name>/   One folder per tool, each with a run.sh
-docs/tools.md   Settings, limits and combinations
-output/         Your renders (not tracked by Git)
+studio               One command for every tool
+studio.env           Paths, pinned versions and video settings
+setup.sh             Installs everything
+doctor.sh            Checks the installation
+.nvmrc               Node LTS version
+tools/<name>/        One folder per tool: README.md and run.sh
+docs/publishing.md   Checklist for publishing a video
+output/              Your renders (not tracked by Git)
 ```
