@@ -1,0 +1,12 @@
+# Generated media and local state
+output/
+node_modules/
+.hyperframes/
+.venv/
+__pycache__/
+.DS_Store
+.env
+*.blend1
+
+# Machine-specific agent connections, written by setup.sh
+.mcp.json

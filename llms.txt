@@ -1,0 +1,9 @@
+# Brand Animator Creator
+
+> A local video studio for Apple Silicon Macs. One command, `./studio`, runs Wan 2.2, ComfyUI, Blender, Manim, Three.js, HyperFrames and FFmpeg to make vertical brand reels and promo videos.
+
+## Docs
+
+- [README](https://github.com/Nainik2509/brand-animator-creator/blob/main/README.md): what it does, how to install it, which tool to use, common questions
+- [Tool guide](https://github.com/Nainik2509/brand-animator-creator/blob/main/docs/tools.md): settings, limits and combinations for each tool
+- [Settings](https://github.com/Nainik2509/brand-animator-creator/blob/main/studio.env): pinned versions, paths and video specification

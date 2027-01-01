@@ -1,0 +1,18 @@
+Keep the text encoder in bf16 and load it in chunks, so it fits a 24 GB Mac.
+Source: https://github.com/Blaizzy/mlx-video/issues/54
+
+--- a/mlx_video/models/wan_2/utils.py
++++ b/mlx_video/models/wan_2/utils.py
+@@ -82,9 +82,10 @@
+         shared_pos=False,
+     )
+     weights = mx.load(str(model_path))
+-    weights = {k: v.astype(mx.float32) for k, v in weights.items()}
+     encoder.load_weights(list(weights.items()))
+-    mx.eval(encoder.parameters())
++    tensors = list(weights.values())
++    for i in range(0, len(tensors), 8):
++        mx.eval(tensors[i : i + 8])
+     return encoder
+ 
+ 

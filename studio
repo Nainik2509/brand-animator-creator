@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Single entry point: ./studio <tool> [arguments]
+set -euo pipefail
+
+STUDIO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export STUDIO_ROOT
+set -a
+source "$STUDIO_ROOT/studio.env"
+set +a
+
+usage() {
+  cat <<'TEXT'
+Usage: ./studio <tool> [arguments]
+
+  wan          Cinematic clip from text, or from an image
+  comfyui      Keyframe images with FLUX or SDXL
+  blender      3D film set: studio lights and dolly camera
+  manim        Maths and concept animation
+  threejs      Interactive 3D in the browser
+  hyperframes  Motion graphics and titles: HTML to MP4
+  ffmpeg       Final mix: reel format, 48 kHz stereo, loudness
+  doctor       Check that every tool is installed
+
+Run ./studio <tool> --help for its arguments.
+TEXT
+}
+
+tool="${1:-}"
+case "$tool" in
+  "" | -h | --help) usage ;;
+  doctor) exec "$STUDIO_ROOT/doctor.sh" ;;
+  *)
+    runner="$STUDIO_ROOT/tools/$tool/run.sh"
+    if [[ ! -x "$runner" ]]; then
+      echo "Unknown tool: $tool" >&2
+      usage >&2
+      exit 2
+    fi
+    shift
+    exec "$runner" "$@"
+    ;;
+esac

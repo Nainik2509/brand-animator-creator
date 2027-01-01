@@ -1,0 +1,17 @@
+{
+  "name": "studio-threejs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

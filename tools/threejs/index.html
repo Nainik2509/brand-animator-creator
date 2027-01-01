@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Video version of scene.js. HyperFrames seeks it frame by frame. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>3D scene for video</title>
+    <style>
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #10131c; }
+      #stage { display: block; width: 1080px; height: 1920px; }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-no-timeline data-start="0" data-duration="4" data-fps="30" data-width="1080" data-height="1920">
+      <canvas id="stage" class="clip" data-start="0" data-duration="4" data-track-index="0"></canvas>
+    </div>
+    <script type="module">
+      import { createScene } from "./scene.js";
+
+      const stage = createScene(document.getElementById("stage"), 1080, 1920);
+      function renderAt(t) {
+        stage.moveCamera(t);
+        stage.render(t);
+      }
+      addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>
