@@ -12,6 +12,7 @@ usage() {
   cat <<'TEXT'
 Usage: ./studio <tool> [arguments]
 
+  brand        Create and list brand folders
   wan          Cinematic clip from text, or from an image
   comfyui      Keyframe images with FLUX or SDXL
   blender      3D film set: studio lights and dolly camera

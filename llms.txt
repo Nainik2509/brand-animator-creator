@@ -12,6 +12,7 @@
 
 ## Tool guides
 
+- [Brand folders](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/brand/README.md): keep each brand's brief, files and videos separate, and share common resources
 - [Wan 2.2](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/wan/README.md): cinematic clips from text or an image
 - [ComfyUI](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/comfyui/README.md): keyframe images with FLUX and SDXL
 - [Blender](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/blender/README.md): exact product shots on a 3D film set

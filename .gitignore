@@ -1,3 +1,8 @@
+# Client work and licensed files: private, never pushed
+brands/
+common/*
+!common/README.md
+
 # Generated media and local state
 output/
 node_modules/

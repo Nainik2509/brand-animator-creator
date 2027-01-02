@@ -36,13 +36,14 @@ cd brand-animator-creator
 
 ## How does a reel get made?
 
-1. Write the script with the four-step [story loop](docs/storytelling.md), then split it into scenes.
-2. Pick one tool per scene from the table above, and its look from the [visual style guide](docs/visual-style.md).
-3. Render each scene to its own clip.
-4. Record the voice-over with Chatterbox, and time the captions with WhisperX.
-5. Add titles with HyperFrames.
-6. Join the clips and mix in voice, music and captions with `./studio ffmpeg`.
-7. Publish with the [publishing checklist](docs/publishing.md).
+1. Create the brand's folder with `./studio brand new`, and fill in its brief.
+2. Write the script with the four-step [story loop](docs/storytelling.md), then split it into scenes.
+3. Pick one tool per scene from the table above, and its look from the [visual style guide](docs/visual-style.md).
+4. Render each scene to its own clip.
+5. Record the voice-over with Chatterbox, and time the captions with WhisperX.
+6. Add titles with HyperFrames.
+7. Join the clips and mix in voice, music and captions with `./studio ffmpeg`.
+8. Publish with the [publishing checklist](docs/publishing.md).
 
 The final file is 1080×1920 at 30 fps, H.264, with 48 kHz stereo sound at about -14 LUFS. Change these values in [`studio.env`](studio.env).
 
@@ -50,7 +51,7 @@ The final file is 1080×1920 at 30 fps, H.264, with 48 kHz stereo sound at about
 
 ### Which businesses can use it?
 
-Any business. Nothing in the studio is tied to one brand or industry. Shops, restaurants, clinics, software companies, schools, trades and charities can use the same tools with their own words, colors, photos and 3D models. Keep each brand's files in its own folder, `output/<brand>/`, which Git does not track.
+Any business. Nothing in the studio is tied to one brand or industry. Shops, restaurants, clinics, software companies, schools, trades and charities can use the same tools with their own words, colors, photos and 3D models. Each brand gets its own private folder, and files that any brand can use are kept apart in `common/`. Start one with `./studio brand new "Corner Cafe"`. The [brand folder guide](tools/brand/README.md) shows what goes where.
 
 ### Can Wan 2.2 run on a Mac with 24 GB of memory?
 
@@ -104,5 +105,7 @@ tools/<name>/        One folder per tool: README.md and run.sh
 docs/storytelling.md The four-step story loop for scripts
 docs/visual-style.md Lighting, material and camera techniques
 docs/publishing.md   Checklist for publishing a video
-output/              Your renders (not tracked by Git)
+common/              Files any brand can use (only its README is on GitHub)
+brands/              One private folder per brand (not tracked by Git)
+output/              Tests and drafts (not tracked by Git)
 ```
