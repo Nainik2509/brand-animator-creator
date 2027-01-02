@@ -1,7 +1,7 @@
 """Product film set: cyclorama, three softboxes and a dolly camera.
 
 Runs inside Blender through ./studio blender. Pass --model to shoot a real
-product file; without it a placeholder gem is used.
+product file; without it a placeholder shape is used.
 """
 
 import argparse
@@ -63,11 +63,11 @@ def add_backdrop():
 
 def add_placeholder():
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1)
-    gem = bpy.context.object
-    gem.data.materials.append(
-        material("Gem", (0.75, 0.05, 0.12), Roughness=0.08, Metallic=0.6, Coat_Weight=1.0)
+    shape = bpy.context.object
+    shape.data.materials.append(
+        material("Placeholder", (0.75, 0.05, 0.12), Roughness=0.08, Metallic=0.6, Coat_Weight=1.0)
     )
-    return [gem]
+    return [shape]
 
 
 def import_model(path):

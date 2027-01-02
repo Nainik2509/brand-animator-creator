@@ -38,6 +38,7 @@ The same order makes a good reel: show the scene improving one step at a time.
 | Normal maps | Detailed relief without extra geometry | Normal Map node | `normalMap` |
 | Roughness variation and maps | Smudges, wear and uneven shine | Noise or image into Roughness | `roughnessMap` |
 | Ambient occlusion | Darker creases and contact points | Automatic with ray tracing, or the Ambient Occlusion node | `aoMap` |
+| 3D model | The subject itself, with correct shape and scale | Model it, scan it or import GLB, OBJ or USDZ | `GLTFLoader` |
 | Detailed geometry | Bevels and real edges that catch light | Bevel and Subdivision modifiers | Model it in Blender, load as GLB |
 | Edge wear, rust, chips and dirt | A used, believable object | Pointiness (Cycles) mixed with noise, as a mask between clean and worn materials | Wear baked into the textures in Blender |
 | Photogrammetry | A real object, such as a car, turned into a 3D model from photos | Import the scan as USDZ or GLB, then clean and simplify it | `GLTFLoader` |
@@ -76,6 +77,10 @@ The same order makes a good reel: show the scene improving one step at a time.
 | Ridged noise | Turns a plain cone into a volcano or mountain | Noise Texture set to Ridged Multifractal, into Displacement | `1 - abs(noise)`, added over several sizes |
 | Skid decals | Every slide leaves a mark | Thin strip with a Shrinkwrap modifier and a transparent tire texture | `DecalGeometry` |
 | Suspension physics | Vehicles that bounce and settle | Rigid body with Generic Spring constraints | Spring formula based on time |
+| Cloth simulation | Flags, curtains, dresses and packaging that fold and fall | Cloth and Collision modifiers, baked first | Simulate in Blender, load as an animated GLB |
+| Soft body | Jelly, rubber, cushions and food that squash and bounce | Soft Body modifier, baked first | Squash and stretch based on time |
+| Motion capture | Real human movement on a 3D character | Import BVH or FBX, then link it to the character's armature | `BVHLoader` or GLB, played with `AnimationMixer.setTime` |
+| Crowd simulation | Streets, stadiums and queues full of people | Instance on Points with a few animated characters, each with a different start time | `SkeletonUtils.clone` for a few, `InstancedMesh` for many |
 | Particle simulation | Smoke, fluid, collisions | Fluid and particle systems, baked first | Calculate once, then look up by time |
 
 ## How do I finish the shot?
@@ -95,6 +100,8 @@ Take 50 or more sharp, overlapping photos from every side in soft, even light. B
 
 - **Everything at once.** Heavy fog, bloom and blur together hide the product.
 - **Strong bloom on products.** Keep it to the brightest points, so that detail survives.
+- **Borrowed models and movement without a licence.** Check that every 3D model, scan and motion capture file allows commercial use.
+- **Identical crowds.** Vary height, color, pace and start time, or the copies show.
 - **Random values without a seed.** Simulations must look the same on every render, so bake or calculate them first.
 - **Grading each clip differently.** Apply one grade to the whole video.
 

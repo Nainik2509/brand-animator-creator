@@ -20,7 +20,7 @@ Use [Three.js](../threejs/README.md) instead for 3D that people interact with on
 ./studio blender open output/set.blend
 ```
 
-Check a still before you render a clip. Without `--model`, a placeholder gem is used.
+Check a still before you render a clip. Without `--model`, a placeholder shape is used.
 
 ## What is on the set?
 

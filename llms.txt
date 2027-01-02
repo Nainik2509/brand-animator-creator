@@ -1,12 +1,12 @@
 # Brand Animator Creator
 
-> A local video studio for Apple Silicon Macs. One command, `./studio`, runs eleven free tools to make vertical brand reels and promo videos: Wan 2.2, ComfyUI, Blender, Manim, Three.js, HyperFrames, Chatterbox, WhisperX, MoviePy, LosslessCut and FFmpeg.
+> A local video studio for Apple Silicon Macs. One command, `./studio`, runs eleven free tools to make vertical brand reels and promo videos for any business: Wan 2.2, ComfyUI, Blender, Manim, Three.js, HyperFrames, Chatterbox, WhisperX, MoviePy, LosslessCut and FFmpeg.
 
 ## Start here
 
 - [README](https://github.com/Nainik2509/brand-animator-creator/blob/main/README.md): what it does, how to install it, which tool to use, common questions
 - [Publishing checklist](https://github.com/Nainik2509/brand-animator-creator/blob/main/docs/publishing.md): titles, captions and structured data for each video
-- [Storytelling](https://github.com/Nainik2509/brand-animator-creator/blob/main/docs/storytelling.md): the four-step story loop for video scripts, with the evidence behind it
+- [Storytelling](https://github.com/Nainik2509/brand-animator-creator/blob/main/docs/storytelling.md): how to write reel scripts with the four-step story loop, check every line for a curiosity gap, and test openings for free
 - [Visual style](https://github.com/Nainik2509/brand-animator-creator/blob/main/docs/visual-style.md): cinematic materials, lighting, atmosphere and camera techniques in Blender and Three.js
 - [Settings](https://github.com/Nainik2509/brand-animator-creator/blob/main/studio.env): pinned versions, paths and video specification
 
@@ -20,6 +20,6 @@
 - [HyperFrames](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/hyperframes/README.md): titles and motion graphics from HTML
 - [Chatterbox](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/chatterbox/README.md): voice-over in 23 languages, including Hindi
 - [WhisperX](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/whisperx/README.md): captions timed to the voice
-- [MoviePy](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/moviepy/README.md): crossfades and repeatable edits in Python
+- [MoviePy](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/moviepy/README.md): beat-synced cuts, crossfades and scripted edits
 - [LosslessCut](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/losslesscut/README.md): trimming by eye without re-encoding
 - [FFmpeg](https://github.com/Nainik2509/brand-animator-creator/blob/main/tools/ffmpeg/README.md): joining clips, sound mix and final export

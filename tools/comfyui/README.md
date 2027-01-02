@@ -39,7 +39,7 @@ Measured on an M5 Pro with 24 GB: FLUX took 60 seconds for the first image and 9
 ## What are its limits?
 
 - Do not use its Wan video nodes on a Mac. Their output is corrupted ([open bug](https://github.com/Comfy-Org/ComfyUI/issues/15793)). Use [Wan](../wan/README.md) through `./studio wan --image`.
-- It invents logos and lettering. In testing, SDXL put fake brand marks on a jewellery box. Check every image.
+- It invents logos and lettering. In testing, SDXL put fake brand marks on a plain box. Check every image.
 - Stop the server before running Wan on a 24 GB Mac.
 
 ## What comes before and after it?

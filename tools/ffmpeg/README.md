@@ -14,7 +14,7 @@ FFmpeg makes the finished file. Use it last on every video: it joins the clips, 
 ./studio ffmpeg \
   --video output/scene-1.mp4 --video output/scene-2.mp4 \
   --voice voice.wav --music bed.mp3 --captions captions.srt \
-  --out output/gold-ring-launch-reel.mp4
+  --out output/product-launch-reel.mp4
 ```
 
 | Option | Effect |
@@ -33,7 +33,7 @@ H.264 video at 1080x1920 and 30 fps, with 48 kHz stereo AAC sound at about -14 L
 ## What are its limits?
 
 - Joined clips lose their own sound. Add a voice or music track.
-- Clips join with straight cuts. For crossfades, join them first with [MoviePy](../moviepy/README.md).
+- Clips join with straight cuts. For crossfades or cuts on the beat, join them first with [MoviePy](../moviepy/README.md).
 - Very short clips can land 1 to 2 LUFS away from the target.
 
 ## What comes before and after it?

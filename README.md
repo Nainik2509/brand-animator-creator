@@ -1,6 +1,6 @@
 # Brand Animator Creator: make brand reels and promo videos on a Mac
 
-Brand Animator Creator is a local video studio for Apple Silicon Macs. It turns a brand, product or topic into a vertical reel using eleven free tools behind one command: Wan 2.2, ComfyUI, Blender, Manim, Three.js, HyperFrames, Chatterbox, WhisperX, MoviePy, LosslessCut and FFmpeg. Everything runs on your own machine, so there is no subscription and no per-clip fee.
+Brand Animator Creator is a local video studio for Apple Silicon Macs. It turns any business, product or topic into a vertical reel using eleven free tools behind one command: Wan 2.2, ComfyUI, Blender, Manim, Three.js, HyperFrames, Chatterbox, WhisperX, MoviePy, LosslessCut and FFmpeg. Everything runs on your own machine, so there is no subscription and no per-clip fee.
 
 ## Which tool should I use?
 
@@ -15,7 +15,7 @@ Brand Animator Creator is a local video studio for Apple Silicon Macs. It turns 
 | Titles, prices, logos and designed captions | [HyperFrames](tools/hyperframes/README.md) | `./studio hyperframes render my-title -o title.mp4` |
 | A voice-over in English, Hindi or 21 other languages | [Chatterbox](tools/chatterbox/README.md) | `./studio chatterbox --script script.txt --out voice.wav` |
 | Captions timed to the voice | [WhisperX](tools/whisperx/README.md) | `./studio whisperx --input voice.wav --script script.txt --out captions.srt` |
-| Crossfades and repeatable edits | [MoviePy](tools/moviepy/README.md) | `./studio moviepy tools/moviepy/crossfade.py a.mp4 b.mp4 --out cut.mp4` |
+| Clips cut to the beat of a song, or crossfaded | [MoviePy](tools/moviepy/README.md) | `./studio moviepy tools/moviepy/beat_cut.py a.mp4 b.mp4 --music song.mp3 --out cut.mp4` |
 | The best part of a long recording | [LosslessCut](tools/losslesscut/README.md) | `./studio losslesscut footage.mp4` |
 | The finished reel with sound | [FFmpeg](tools/ffmpeg/README.md) | `./studio ffmpeg --video a.mp4 --video b.mp4 --voice voice.wav --out reel.mp4` |
 
@@ -48,6 +48,10 @@ The final file is 1080×1920 at 30 fps, H.264, with 48 kHz stereo sound at about
 
 ## Questions
 
+### Which businesses can use it?
+
+Any business. Nothing in the studio is tied to one brand or industry. Shops, restaurants, clinics, software companies, schools, trades and charities can use the same tools with their own words, colors, photos and 3D models. Keep each brand's files in its own folder, `output/<brand>/`, which Git does not track.
+
 ### Can Wan 2.2 run on a Mac with 24 GB of memory?
 
 Yes, through MLX. The studio uses FastMetal-5B, a version of Wan 2.2 5B built for Apple Silicon. Its authors measured a five-second 720p clip at about 200 seconds on an M5 MacBook Air with 24 GB, and about 91 seconds in fast mode ([source](https://haoailab.com/blogs/fastmetal/)). In this studio, a two-second clip took 77 seconds on an M5 Pro with 24 GB.
@@ -62,7 +66,7 @@ Not reliably. Video models redraw the product and change small details. Use Blen
 
 ### How do I write a reel people keep watching?
 
-Keep one question open at all times. The [story loop](docs/storytelling.md) does this in four steps: stakes, big question, head fake and rehook. Research favors suspense over surprise, so the open question matters more than the twist.
+Keep one question open at all times. The [story loop](docs/storytelling.md) does this in four steps: stakes, big question, head fake and rehook. Research favors suspense over surprise, so the open question matters more than the twist. Rewrite any line that answers the last open question without raising a new one, and test three openings for free with Instagram trial reels.
 
 ### Can it make Hindi voice-overs and captions?
 

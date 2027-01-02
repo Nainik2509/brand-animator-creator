@@ -14,7 +14,7 @@ Use [Blender](../blender/README.md) instead when a product must stay exact, open
 ## How do I run it?
 
 ```bash
-./studio wan --fast --prompt "The camera moves forward slowly toward a silk box on dark marble, warm side light" --out output/box.mp4
+./studio wan --fast --prompt "The camera moves forward slowly toward a steaming cup on a wooden table, warm side light" --out output/cup.mp4
 ./studio wan --image output/still.png --prompt "Dust drifts in the light, the light warms slowly" --out output/move.mp4
 ```
 
@@ -38,7 +38,7 @@ Measured on an M5 Pro with 24 GB:
 
 ## What are its limits?
 
-- It redraws products. In testing, "the lid opens" turned a jewellery box into a bowl.
+- It redraws products. In testing, "the lid opens" turned a small box into a bowl.
 - It cannot write text, prices or logos. Add them with [HyperFrames](../hyperframes/README.md).
 - Camera moves are weak, even when the prompt asks for them.
 - It needs most of the memory on a 24 GB Mac. Stop ComfyUI first.

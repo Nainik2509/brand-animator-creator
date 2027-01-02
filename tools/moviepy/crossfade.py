@@ -1,19 +1,10 @@
 """Join clips with a crossfade between each pair."""
 
 import argparse
-import os
 from pathlib import Path
 
 from moviepy import CompositeVideoClip, VideoFileClip, vfx
-
-SIZE = (int(os.environ["VIDEO_WIDTH"]), int(os.environ["VIDEO_HEIGHT"]))
-FPS = int(os.environ["VIDEO_FPS"])
-
-
-def fill_frame(clip):
-    """Scale the clip to cover the reel, then crop it to size from the centre."""
-    clip = clip.resized(max(SIZE[0] / clip.w, SIZE[1] / clip.h))
-    return clip.cropped(x_center=clip.w / 2, y_center=clip.h / 2, width=SIZE[0], height=SIZE[1])
+from reel import SIZE, export, fill_frame
 
 
 def main():
@@ -28,12 +19,7 @@ def main():
         clip = fill_frame(VideoFileClip(path)).with_start(start)
         layers.append(clip.with_effects([vfx.CrossFadeIn(args.fade)]) if layers else clip)
         start = clip.end - args.fade
-
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    CompositeVideoClip(layers, size=SIZE).write_videofile(
-        args.out, fps=FPS, codec="libx264", audio=False, ffmpeg_params=["-crf", "16"], logger=None
-    )
-    print(args.out)
+    export(CompositeVideoClip(layers, size=SIZE), args.out)
 
 
 if __name__ == "__main__":

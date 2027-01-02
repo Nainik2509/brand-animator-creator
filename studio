@@ -20,7 +20,7 @@ Usage: ./studio <tool> [arguments]
   hyperframes  Motion graphics and titles: HTML to MP4
   chatterbox   Voice-over in 23 languages
   whisperx     Captions timed to the voice
-  moviepy      Scripted edits, such as crossfades
+  moviepy      Beat-synced cuts, crossfades, scripted edits
   losslesscut  Trim videos by eye, without re-encoding
   ffmpeg       Final mix: reel format, 48 kHz stereo, loudness
   doctor       Check that every tool is installed
