@@ -1,4 +1,4 @@
-# Visual style: techniques that make a 3D scene look cinematic
+# Visual style: techniques that make 3D scenes look realistic and cinematic
 
 Use this list when planning any scene. Pick only the techniques the shot needs. A realistic product shot usually needs one or two from each group, and a flat title card needs none.
 
@@ -42,7 +42,7 @@ The same order makes a good reel: show the scene improving one step at a time.
 | Detailed geometry | Bevels and real edges that catch light | Bevel and Subdivision modifiers | Model it in Blender, load as GLB |
 | Edge wear, rust, chips and dirt | A used, believable object | Pointiness (Cycles) mixed with noise, as a mask between clean and worn materials | Wear baked into the textures in Blender |
 | Photogrammetry | A real object, such as a car, turned into a 3D model from photos | Import the scan as USDZ or GLB, then clean and simplify it | `GLTFLoader` |
-| Water refraction | Bent light through water, glass and gems | Transmission with IOR: water 1.33, glass 1.5, diamond 2.42 | `transmission` and `ior` |
+| Refraction | Bent light through glass, liquid and gems | Transmission with IOR: glass 1.5, diamond 2.42 | `transmission` and `ior` |
 
 ## How do I light the scene?
 
@@ -53,7 +53,7 @@ The same order makes a good reel: show the scene improving one step at a time.
 | Practical lights | Visible lamps, candles and signs that light the scene | Emission material plus a small light | `emissive` plus a `PointLight` |
 | Soft shadows | Shadows that soften with distance | Larger area light | `VSMShadowMap` |
 | Shadow maps | The object sits on the ground instead of floating | Automatic | `castShadow` and `receiveShadow`; `CSM` for large scenes |
-| Volumetric lighting | Visible beams of light | Volume Scatter with a spot light | Additive cone mesh |
+| Volumetric light | Visible beams through a window, trees or dust | Volume Scatter with a spot light | Additive cone mesh |
 | Planar reflection | Mirror-like floors, wet streets | Low roughness with ray tracing | `Reflector` |
 | Emission bloom | Glow around bright parts | Glare node set to Bloom | `UnrealBloomPass` |
 
@@ -68,11 +68,22 @@ The same order makes a good reel: show the scene improving one step at a time.
 | Particles | Dust, sparks, petals, snow | Particle system or Geometry Nodes | `Points` or `InstancedMesh` |
 | Instanced debris | Dirt and stones thrown off tires | Instance on Points, driven by the wheel | `InstancedMesh`, each path calculated from time |
 
+## How do I make water look real?
+
+Real water needs movement, reflection and white water together. Any one alone looks like plastic.
+
+| Technique | What it adds | Blender | Three.js |
+| --- | --- | --- | --- |
+| Gerstner waves | Rolling waves with sharp crests and wide troughs | Ocean modifier with Choppiness, or a wave formula in Geometry Nodes | Several Gerstner waves added in a vertex shader |
+| Fresnel reflections | Clear when you look down, mirror-like toward the horizon | Automatic in Principled BSDF with IOR 1.33; Fresnel node for control | Automatic in `MeshPhysicalMaterial`; a Fresnel term in custom shaders |
+| Foam and spray | White water on crests, shores and around objects | Ocean modifier foam and spray, baked first, plus particles | Foam texture where waves are steep, plus `Points` for spray |
+| Water refraction | Shapes bend and fade with depth | Transmission with IOR 1.33 and a light Volume Absorption | `transmission`, `ior` and `attenuationColor` |
+
 ## How do I build worlds and movement?
 
 | Technique | What it adds | Blender | Three.js |
 | --- | --- | --- | --- |
-| Instance scattering | Thousands of stones, leaves or grass blades | Distribute Points on Faces, Instance on Points | `InstancedMesh` with `MeshSurfaceSampler` |
+| Instance scattering | Thousands of stones, leaves, trees or grass blades | Distribute Points on Faces, Instance on Points | `InstancedMesh` with `MeshSurfaceSampler` |
 | Terrain deformation | Hills, dunes, tracks in sand or snow | Displace modifier, Dynamic Paint | Vertices moved by noise |
 | Ridged noise | Turns a plain cone into a volcano or mountain | Noise Texture set to Ridged Multifractal, into Displacement | `1 - abs(noise)`, added over several sizes |
 | Skid decals | Every slide leaves a mark | Thin strip with a Shrinkwrap modifier and a transparent tire texture | `DecalGeometry` |
@@ -82,6 +93,22 @@ The same order makes a good reel: show the scene improving one step at a time.
 | Motion capture | Real human movement on a 3D character | Import BVH or FBX, then link it to the character's armature | `BVHLoader` or GLB, played with `AnimationMixer.setTime` |
 | Crowd simulation | Streets, stadiums and queues full of people | Instance on Points with a few animated characters, each with a different start time | `SkeletonUtils.clone` for a few, `InstancedMesh` for many |
 | Particle simulation | Smoke, fluid, collisions | Fluid and particle systems, baked first | Calculate once, then look up by time |
+
+## How do I make a scene look like a video game?
+
+Build it in this order, so that each step gives the next one a purpose. This makes video that looks like a game, not a playable game.
+
+| Step | What to add | How to make it |
+| --- | --- | --- |
+| 1. Procedural terrain | Flat ground becomes mountains, with a village in the valley | Ridged noise into Displacement; scatter houses with Instance on Points, on gentle slopes only |
+| 2. Grass and foliage | Grass and trees sway in the wind | Scattered grass and trees, moved by noise and time, more at the tips than at the roots |
+| 3. Character and weapon | A real character replaces the placeholder box | Rigged model, motion capture, and the prop linked to the hand bone |
+| 4. Enemy behavior | Opponents hide, flank and surround | Planned paths and timing between cover points; nothing has to think in a video |
+| 5. Combat effects | Muzzle flash, recoil, shells, dust and camera shake | Flash and light for one or two frames, recoil in the same frame, then a quick return |
+| 6. Safe zone | A glowing blue wall closes in | Transparent cylinder with Fresnel glow and scrolling noise, scaled down over time |
+| 7. Game HUD | Map, health and ammunition on screen | [HyperFrames](../tools/hyperframes/README.md) layer with values that match the action |
+
+Design your own characters, map, weapons and HUD. Do not copy a real game's look, names or logos. Platforms may limit adverts that show weapons, so check their rules first.
 
 ## How do I finish the shot?
 
@@ -95,6 +122,16 @@ The same order makes a good reel: show the scene improving one step at a time.
 ## How do I scan a real object for free?
 
 Take 50 or more sharp, overlapping photos from every side in soft, even light. Build the model on a Mac with Apple's free [Object Capture](https://developer.apple.com/documentation/realitykit/creating-3d-objects-from-photographs), which needs a small developer sample app. Shiny, clear and plain surfaces scan badly, so model gems, glass and polished metal in Blender instead. Scan only objects you own or have permission to use.
+
+## How do I ask for a realistic scene?
+
+"Make it realistic" gives a tool nothing to act on. Name one technique, where it goes and how strong it is, then ask for one change at a time.
+
+| Instead of | Ask for |
+| --- | --- |
+| "Make the sea realistic" | "Add Gerstner waves half a meter high, Fresnel reflections, and foam only on the crests" |
+| "Make the forest realistic" | "Add volumetric light from the left through the trees, and let the leaves sway gently" |
+| "Make the product realistic" | "Use brushed metal with uneven roughness, one large softbox on the left, and a soft contact shadow" |
 
 ## What should I avoid?
 

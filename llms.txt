@@ -7,7 +7,7 @@
 - [README](https://github.com/Nainik2509/brand-animator-creator/blob/main/README.md): what it does, how to install it, which tool to use, common questions
 - [Publishing checklist](https://github.com/Nainik2509/brand-animator-creator/blob/main/docs/publishing.md): titles, captions and structured data for each video
 - [Storytelling](https://github.com/Nainik2509/brand-animator-creator/blob/main/docs/storytelling.md): how to write reel scripts with the four-step story loop, check every line for a curiosity gap, and test openings for free
-- [Visual style](https://github.com/Nainik2509/brand-animator-creator/blob/main/docs/visual-style.md): cinematic materials, lighting, atmosphere and camera techniques in Blender and Three.js
+- [Visual style](https://github.com/Nainik2509/brand-animator-creator/blob/main/docs/visual-style.md): how to make 3D scenes look realistic in Blender and Three.js: materials, light, water, atmosphere, movement, game scenes and camera
 - [Settings](https://github.com/Nainik2509/brand-animator-creator/blob/main/studio.env): pinned versions, paths and video specification
 
 ## Tool guides

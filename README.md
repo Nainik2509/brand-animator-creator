@@ -64,6 +64,10 @@ Wan 2.2 5B in ComfyUI produces corrupted video on M4 and M5 Macs. The [bug repor
 
 Not reliably. Video models redraw the product and change small details. Use Blender with a 3D model, or real photos in HyperFrames, whenever the product must be accurate.
 
+### How do I make a 3D scene look realistic?
+
+Ask for specific techniques, one at a time, instead of "make it realistic". Start with uneven roughness, one soft side light, real sky lighting and contact shadows. The [visual style guide](docs/visual-style.md) lists techniques for surfaces, light, water, weather, movement and game scenes, with how to make each in Blender and Three.js.
+
 ### How do I write a reel people keep watching?
 
 Keep one question open at all times. The [story loop](docs/storytelling.md) does this in four steps: stakes, big question, head fake and rehook. Research favors suspense over surprise, so the open question matters more than the twist. Rewrite any line that answers the last open question without raising a new one, and test three openings for free with Instagram trial reels.
