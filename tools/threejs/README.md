@@ -30,6 +30,8 @@ Use [Blender](../blender/README.md) instead for realistic light and materials.
 - `render(t)` must depend only on `t`. Clocks and unseeded random numbers make video frames differ between renders.
 - If you change the length, change `DURATION` in `scene.js` and both `data-duration` values in `index.html`.
 
+Choose materials, light and atmosphere from the [visual style guide](../../docs/visual-style.md).
+
 ## What comes before and after it?
 
 Before: a simple scene idea with one main object. After: publish the live page, or send the video to [FFmpeg](../ffmpeg/README.md).

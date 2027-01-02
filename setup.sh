@@ -2,8 +2,8 @@
 # Install everything the studio needs on an Apple Silicon Mac.
 # Safe to run again: finished steps are skipped and downloads resume.
 #
-#   ./setup.sh tools    Software only, about 5 GB
-#   ./setup.sh models   AI model weights, about 62 GB
+#   ./setup.sh tools    Software only, about 7 GB
+#   ./setup.sh models   AI model weights, about 68 GB
 #   ./setup.sh          Both
 set -euo pipefail
 
@@ -27,6 +27,7 @@ clone() { # url folder git-ref
 venv() { # folder python-version packages...
   local folder="$1" python="$2"
   shift 2
+  mkdir -p "$folder"
   [[ -d "$folder/.venv" ]] || uv venv -q --python "$python" "$folder/.venv"
   (cd "$folder" && uv pip install -q --python .venv/bin/python "$@")
 }
@@ -38,6 +39,7 @@ install_system() {
   done
   ((${#missing[@]} == 0)) || brew install "${missing[@]}"
   [[ -x "$BLENDER_BIN" ]] || brew install --cask blender
+  [[ -d /Applications/LosslessCut.app ]] || brew install --cask losslesscut
 }
 
 # Use the Node LTS pinned in .nvmrc: through nvm when present, else Homebrew.
@@ -54,6 +56,8 @@ install_node() {
 }
 
 install_manim() { uv sync -q --project tools/manim; }
+
+install_moviepy() { uv sync -q --project tools/moviepy; }
 
 install_web() { npm ci --silent --prefix tools/threejs; }
 
@@ -83,6 +87,10 @@ install_wan_image() {
   git -C "$folder" apply --reverse --check "$patch" 2>/dev/null || git -C "$folder" apply "$patch"
   venv "$folder" 3.12 -e .
 }
+
+install_whisperx() { venv "$STUDIO_TOOLS_DIR/WhisperX" 3.12 "whisperx==$WHISPERX_VERSION"; }
+
+install_chatterbox() { venv "$STUDIO_TOOLS_DIR/Chatterbox" 3.12 "mlx-audio==$MLX_AUDIO_VERSION"; }
 
 # Register the Blender and ComfyUI servers for AI agents that read .mcp.json.
 write_agent_config() {
@@ -134,17 +142,27 @@ install_tools() {
   mkdir -p "$STUDIO_TOOLS_DIR"
   install_system
   install_node
-  in_parallel install_manim install_web install_comfyui install_wan_text install_wan_image
+  in_parallel install_manim install_moviepy install_web install_comfyui install_wan_text \
+    install_wan_image install_whisperx install_chatterbox
   write_agent_config
 }
 
 install_models() {
+  local file
   fetch_repo "$WAN_TEXT_REPO" "$WAN_TEXT_REVISION" "$WAN_TEXT_MODEL"
   fetch_file black-forest-labs/FLUX.2-klein-4B/resolve/main/flux-2-klein-4b.safetensors "$COMFYUI_MODELS/diffusion_models/flux-2-klein-4b.safetensors"
   fetch_file Comfy-Org/flux2-klein-4B/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors "$COMFYUI_MODELS/text_encoders/qwen_3_4b.safetensors"
   fetch_file Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors "$COMFYUI_MODELS/vae/flux2-vae.safetensors"
   fetch_repo "$WAN_IMAGE_REPO" "$WAN_IMAGE_REVISION" "$WAN_IMAGE_MODEL"
   fetch_file stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors "$COMFYUI_MODELS/checkpoints/sd_xl_base_1.0.safetensors"
+  fetch_repo "$CHATTERBOX_REPO" "$CHATTERBOX_REVISION" "$CHATTERBOX_MODEL"
+  # Version 3 ships without a default voice, so use the one from version 2.
+  fetch_file mlx-community/chatterbox-fp16/resolve/4923fcca09086356aeab5191a2348c5a17a23694/conds.safetensors "$CHATTERBOX_MODEL/conds.safetensors"
+  fetch_repo "$WHISPER_REPO" "$WHISPER_REVISION" "$WHISPER_MODEL"
+  # Skip this repository's language model: 2 GB that caption timing does not use.
+  for file in config.json preprocessor_config.json special_tokens_map.json tokenizer_config.json vocab.json pytorch_model.bin; do
+    fetch_file "$HINDI_TIMING_REPO/resolve/$HINDI_TIMING_REVISION/$file" "$HINDI_TIMING_MODEL/$file"
+  done
 }
 
 case "${1:-all}" in

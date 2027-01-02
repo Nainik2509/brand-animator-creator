@@ -18,6 +18,10 @@ Usage: ./studio <tool> [arguments]
   manim        Maths and concept animation
   threejs      Interactive 3D in the browser
   hyperframes  Motion graphics and titles: HTML to MP4
+  chatterbox   Voice-over in 23 languages
+  whisperx     Captions timed to the voice
+  moviepy      Scripted edits, such as crossfades
+  losslesscut  Trim videos by eye, without re-encoding
   ffmpeg       Final mix: reel format, 48 kHz stereo, loudness
   doctor       Check that every tool is installed
 

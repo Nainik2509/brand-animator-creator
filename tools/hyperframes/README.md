@@ -4,7 +4,8 @@ HyperFrames turns an HTML page into an MP4. Use it for every word, price, logo a
 
 ## When should I use it?
 
-- Titles, captions, prices, offers and calls to action.
+- Titles, prices, offers and calls to action.
+- Designed captions, timed from a [WhisperX](../whisperx/README.md) file.
 - Logos and real product photos in a designed layout.
 - One design reused for many brands.
 

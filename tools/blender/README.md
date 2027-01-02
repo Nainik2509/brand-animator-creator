@@ -46,6 +46,8 @@ Then enable **MCP for Blender** in Blender's add-on preferences.
 - The ready-made set moves only the camera. Animate the product in Blender itself.
 - An agent connected through MCP can run any Python code in Blender. Save your work first and keep private files out of the session.
 
+Choose materials, light and atmosphere from the [visual style guide](../../docs/visual-style.md).
+
 ## What comes before and after it?
 
 Before: a clean 3D model. After: titles in [HyperFrames](../hyperframes/README.md), then the final mix in [FFmpeg](../ffmpeg/README.md).

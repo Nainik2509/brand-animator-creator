@@ -60,6 +60,10 @@ if [[ -n "$captions" ]]; then
   caption_copy="$workdir/captions.${captions##*.}"
   cp "$captions" "$caption_copy"
   picture+=",subtitles=$caption_copy"
+  # Plain .srt files have no style. Keep them clear of the app buttons.
+  if [[ "$captions" == *.srt ]]; then
+    picture+=":force_style='FontSize=16,Bold=1,Outline=1.5,MarginV=72'"
+  fi
 fi
 
 stereo="aresample=$AUDIO_RATE,aformat=channel_layouts=stereo"

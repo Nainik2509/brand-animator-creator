@@ -1,6 +1,6 @@
 # Brand Animator Creator: make brand reels and promo videos on a Mac
 
-Brand Animator Creator is a local video studio for Apple Silicon Macs. It turns a brand, product or topic into a vertical reel using seven tools behind one command: Wan 2.2, ComfyUI, Blender, Manim, Three.js, HyperFrames and FFmpeg. The tools and models run on your own machine, so there is no per-clip fee.
+Brand Animator Creator is a local video studio for Apple Silicon Macs. It turns a brand, product or topic into a vertical reel using eleven free tools behind one command: Wan 2.2, ComfyUI, Blender, Manim, Three.js, HyperFrames, Chatterbox, WhisperX, MoviePy, LosslessCut and FFmpeg. Everything runs on your own machine, so there is no subscription and no per-clip fee.
 
 ## Which tool should I use?
 
@@ -12,14 +12,18 @@ Brand Animator Creator is a local video studio for Apple Silicon Macs. It turns 
 | A real product shot in a 3D film set | [Blender](tools/blender/README.md) | `./studio blender --model product.glb --out shot.mp4` |
 | A chart, formula or concept explained | [Manim](tools/manim/README.md) | `./studio manim scene.py SceneName clip.mp4` |
 | 3D that people can drag and rotate | [Three.js](tools/threejs/README.md) | `./studio threejs live` |
-| Titles, captions, prices and logos | [HyperFrames](tools/hyperframes/README.md) | `./studio hyperframes render my-title -o title.mp4` |
+| Titles, prices, logos and designed captions | [HyperFrames](tools/hyperframes/README.md) | `./studio hyperframes render my-title -o title.mp4` |
+| A voice-over in English, Hindi or 21 other languages | [Chatterbox](tools/chatterbox/README.md) | `./studio chatterbox --script script.txt --out voice.wav` |
+| Captions timed to the voice | [WhisperX](tools/whisperx/README.md) | `./studio whisperx --input voice.wav --script script.txt --out captions.srt` |
+| Crossfades and repeatable edits | [MoviePy](tools/moviepy/README.md) | `./studio moviepy tools/moviepy/crossfade.py a.mp4 b.mp4 --out cut.mp4` |
+| The best part of a long recording | [LosslessCut](tools/losslesscut/README.md) | `./studio losslesscut footage.mp4` |
 | The finished reel with sound | [FFmpeg](tools/ffmpeg/README.md) | `./studio ffmpeg --video a.mp4 --video b.mp4 --voice voice.wav --out reel.mp4` |
 
 Each link opens that tool's guide: when to use it, commands, limits, and what comes before and after it. If the product, logo, price or text must be exact, choose Blender, Three.js or HyperFrames, not an AI model.
 
 ## How do I install it?
 
-You need an Apple Silicon Mac with at least 24 GB of memory, [Homebrew](https://brew.sh) and about 75 GB of free disk space.
+You need an Apple Silicon Mac with at least 24 GB of memory, [Homebrew](https://brew.sh) and about 90 GB of free disk space.
 
 ```bash
 git clone https://github.com/Nainik2509/brand-animator-creator.git
@@ -28,16 +32,17 @@ cd brand-animator-creator
 ./studio doctor
 ```
 
-`./setup.sh` can be run again at any time. It skips finished steps and resumes downloads. Model weights are about 62 GB and are stored in `~/StudioTools`, outside this repository.
+`./setup.sh` can be run again at any time. It skips finished steps and resumes downloads. Model weights are about 68 GB and are stored in `~/StudioTools`, outside this repository.
 
 ## How does a reel get made?
 
 1. Write the script and split it into scenes.
-2. Pick one tool per scene from the table above.
+2. Pick one tool per scene from the table above, and its look from the [visual style guide](docs/visual-style.md).
 3. Render each scene to its own clip.
-4. Add titles and captions with HyperFrames.
-5. Join the clips and mix voice and music with `./studio ffmpeg`.
-6. Publish with the [publishing checklist](docs/publishing.md).
+4. Record the voice-over with Chatterbox, and time the captions with WhisperX.
+5. Add titles with HyperFrames.
+6. Join the clips and mix in voice, music and captions with `./studio ffmpeg`.
+7. Publish with the [publishing checklist](docs/publishing.md).
 
 The final file is 1080×1920 at 30 fps, H.264, with 48 kHz stereo sound at about -14 LUFS. Change these values in [`studio.env`](studio.env).
 
@@ -55,9 +60,25 @@ Wan 2.2 5B in ComfyUI produces corrupted video on M4 and M5 Macs. The [bug repor
 
 Not reliably. Video models redraw the product and change small details. Use Blender with a 3D model, or real photos in HyperFrames, whenever the product must be accurate.
 
-### Can I use the videos commercially?
+### Can it make Hindi voice-overs and captions?
 
-Wan 2.2, FastMetal-5B and FLUX.2 klein 4B are released under Apache 2.0, which allows commercial use. SDXL uses the OpenRAIL++ licence, which adds use restrictions. Check each licence before you publish.
+Yes. Chatterbox reads a Hindi script written in Devanagari, and WhisperX times the captions to the voice using the same script, so the spelling stays exact. A five-second Hindi voice-over took about 4 seconds to make on an M5 Pro.
+
+### Is everything here free, including for commercial videos?
+
+Yes. No tool needs a paid licence or an account, and tools whose licence blocks commercial use are left out.
+
+| Tool or model | Licence |
+| --- | --- |
+| Wan 2.2, FastMetal-5B, FLUX.2 klein 4B, HyperFrames | Apache 2.0 |
+| Chatterbox, Whisper large-v3, Manim, MoviePy, Three.js | MIT |
+| WhisperX | BSD 2-Clause |
+| Blender, ComfyUI, LosslessCut, MCP for Blender, Comfy MCP | GPL or AGPL. It covers the software, not the videos you make. |
+| FFmpeg | LGPL or GPL. It covers the software, not the videos you make. |
+| SDXL | OpenRAIL++. Free, with rules against harmful uses. |
+| GSAP, used in HyperFrames pages | [Standard no-charge licence](https://gsap.com/standard-license) |
+
+Music is not included. Use tracks you have the right to use.
 
 ## Project layout
 
@@ -68,6 +89,7 @@ setup.sh             Installs everything
 doctor.sh            Checks the installation
 .nvmrc               Node LTS version
 tools/<name>/        One folder per tool: README.md and run.sh
+docs/visual-style.md Lighting, material and camera techniques
 docs/publishing.md   Checklist for publishing a video
 output/              Your renders (not tracked by Git)
 ```

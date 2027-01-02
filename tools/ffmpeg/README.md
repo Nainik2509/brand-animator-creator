@@ -21,8 +21,8 @@ FFmpeg makes the finished file. Use it last on every video: it joins the clips, 
 | --- | --- |
 | `--video` | Repeat it to join clips in order. Mixed sizes and frame rates are fine. |
 | `--voice` | Main sound |
-| `--music` | Repeats to fill the video and drops while the voice speaks |
-| `--captions` | Burns an `.srt` or `.ass` file into the picture |
+| `--music` | A track you have the right to use. Repeats to fill the video and drops while the voice speaks |
+| `--captions` | Burns in an `.srt` file, placed above the app buttons, or an `.ass` file with its own style |
 | `--fit crop` | Fills the frame (default) |
 | `--fit pad` | Keeps the whole picture |
 
@@ -33,9 +33,9 @@ H.264 video at 1080x1920 and 30 fps, with 48 kHz stereo AAC sound at about -14 L
 ## What are its limits?
 
 - Joined clips lose their own sound. Add a voice or music track.
-- Clips join with straight cuts. Build transitions in [HyperFrames](../hyperframes/README.md).
+- Clips join with straight cuts. For crossfades, join them first with [MoviePy](../moviepy/README.md).
 - Very short clips can land 1 to 2 LUFS away from the target.
 
 ## What comes before and after it?
 
-Before: every scene rendered to its own clip. After: the [publishing checklist](../../docs/publishing.md).
+Before: every scene rendered to its own clip, a voice track from [Chatterbox](../chatterbox/README.md) and captions from [WhisperX](../whisperx/README.md). After: the [publishing checklist](../../docs/publishing.md).
