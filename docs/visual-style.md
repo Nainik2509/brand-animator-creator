@@ -12,6 +12,22 @@ Use this list when planning any scene. Pick only the techniques the shot needs. 
 
 Add the rest to match the story: fog for mood, rain for drama, particles for magic, water for freshness.
 
+## In what order should I build a 3D scene?
+
+Each step makes the last one more believable. Check a still frame after every step, and stop when the shot works.
+
+1. **Shape:** start with a scan of the real object (photogrammetry) or a clean model.
+2. **World:** shape the ground with ridged noise. A cone becomes a volcano.
+3. **Sky:** add HDRI lighting, so that a real sky lights everything.
+4. **Contact:** add shadow maps. Now the object sits on the ground.
+5. **Age:** add edge wear, rust, chips and dirt.
+6. **Air:** add volumetric smoke or fog. Now the volcano erupts.
+7. **Traces:** add skid decals, so that every slide leaves a mark.
+8. **Debris:** add instanced particles, such as dirt flying off the tires.
+9. **Film:** add motion blur and one color grade. Now it is a movie.
+
+The same order makes a good reel: show the scene improving one step at a time.
+
 ## How do I make surfaces look real?
 
 | Technique | What it adds | Blender | Three.js |
@@ -23,6 +39,8 @@ Add the rest to match the story: fog for mood, rain for drama, particles for mag
 | Roughness variation and maps | Smudges, wear and uneven shine | Noise or image into Roughness | `roughnessMap` |
 | Ambient occlusion | Darker creases and contact points | Automatic with ray tracing, or the Ambient Occlusion node | `aoMap` |
 | Detailed geometry | Bevels and real edges that catch light | Bevel and Subdivision modifiers | Model it in Blender, load as GLB |
+| Edge wear, rust, chips and dirt | A used, believable object | Pointiness (Cycles) mixed with noise, as a mask between clean and worn materials | Wear baked into the textures in Blender |
+| Photogrammetry | A real object, such as a car, turned into a 3D model from photos | Import the scan as USDZ or GLB, then clean and simplify it | `GLTFLoader` |
 | Water refraction | Bent light through water, glass and gems | Transmission with IOR: water 1.33, glass 1.5, diamond 2.42 | `transmission` and `ior` |
 
 ## How do I light the scene?
@@ -33,6 +51,7 @@ Add the rest to match the story: fog for mood, rain for drama, particles for mag
 | HDRI lighting and sky | Real reflections and natural fill | Environment Texture in the World | `HDRLoader` into `scene.environment` |
 | Practical lights | Visible lamps, candles and signs that light the scene | Emission material plus a small light | `emissive` plus a `PointLight` |
 | Soft shadows | Shadows that soften with distance | Larger area light | `VSMShadowMap` |
+| Shadow maps | The object sits on the ground instead of floating | Automatic | `castShadow` and `receiveShadow`; `CSM` for large scenes |
 | Volumetric lighting | Visible beams of light | Volume Scatter with a spot light | Additive cone mesh |
 | Planar reflection | Mirror-like floors, wet streets | Low roughness with ray tracing | `Reflector` |
 | Emission bloom | Glow around bright parts | Glare node set to Bloom | `UnrealBloomPass` |
@@ -43,8 +62,10 @@ Add the rest to match the story: fog for mood, rain for drama, particles for mag
 | --- | --- | --- | --- |
 | Volumetric fog | Depth and mood | Principled Volume, low density | `FogExp2` |
 | Volumetric steam | Hot food and drinks, breath | Principled Volume shaped by noise | Soft sprites |
+| Volumetric smoke | Eruptions, exhaust, explosions | Fluid domain set to Gas, baked first | Layered soft sprites |
 | Rain | Drama, wet reflections | Particle system with streaks | `InstancedMesh` streaks |
 | Particles | Dust, sparks, petals, snow | Particle system or Geometry Nodes | `Points` or `InstancedMesh` |
+| Instanced debris | Dirt and stones thrown off tires | Instance on Points, driven by the wheel | `InstancedMesh`, each path calculated from time |
 
 ## How do I build worlds and movement?
 
@@ -52,6 +73,8 @@ Add the rest to match the story: fog for mood, rain for drama, particles for mag
 | --- | --- | --- | --- |
 | Instance scattering | Thousands of stones, leaves or grass blades | Distribute Points on Faces, Instance on Points | `InstancedMesh` with `MeshSurfaceSampler` |
 | Terrain deformation | Hills, dunes, tracks in sand or snow | Displace modifier, Dynamic Paint | Vertices moved by noise |
+| Ridged noise | Turns a plain cone into a volcano or mountain | Noise Texture set to Ridged Multifractal, into Displacement | `1 - abs(noise)`, added over several sizes |
+| Skid decals | Every slide leaves a mark | Thin strip with a Shrinkwrap modifier and a transparent tire texture | `DecalGeometry` |
 | Suspension physics | Vehicles that bounce and settle | Rigid body with Generic Spring constraints | Spring formula based on time |
 | Particle simulation | Smoke, fluid, collisions | Fluid and particle systems, baked first | Calculate once, then look up by time |
 
@@ -63,6 +86,10 @@ Add the rest to match the story: fog for mood, rain for drama, particles for mag
 | Motion blur | Natural fast movement | Render setting | Average several frames | – |
 | Color grading | One mood across every clip | Color Balance and Curves nodes | `LUTPass` | FFmpeg `lut3d` |
 | Camera effects | Lens distortion, color fringing, vignette | Lens Distortion node | Shader pass | FFmpeg `vignette` |
+
+## How do I scan a real object for free?
+
+Take 50 or more sharp, overlapping photos from every side in soft, even light. Build the model on a Mac with Apple's free [Object Capture](https://developer.apple.com/documentation/realitykit/creating-3d-objects-from-photographs), which needs a small developer sample app. Shiny, clear and plain surfaces scan badly, so model gems, glass and polished metal in Blender instead. Scan only objects you own or have permission to use.
 
 ## What should I avoid?
 

@@ -36,7 +36,7 @@ cd brand-animator-creator
 
 ## How does a reel get made?
 
-1. Write the script and split it into scenes.
+1. Write the script with the four-step [story loop](docs/storytelling.md), then split it into scenes.
 2. Pick one tool per scene from the table above, and its look from the [visual style guide](docs/visual-style.md).
 3. Render each scene to its own clip.
 4. Record the voice-over with Chatterbox, and time the captions with WhisperX.
@@ -59,6 +59,10 @@ Wan 2.2 5B in ComfyUI produces corrupted video on M4 and M5 Macs. The [bug repor
 ### Can AI video show my exact product?
 
 Not reliably. Video models redraw the product and change small details. Use Blender with a 3D model, or real photos in HyperFrames, whenever the product must be accurate.
+
+### How do I write a reel people keep watching?
+
+Keep one question open at all times. The [story loop](docs/storytelling.md) does this in four steps: stakes, big question, head fake and rehook. Research favors suspense over surprise, so the open question matters more than the twist.
 
 ### Can it make Hindi voice-overs and captions?
 
@@ -89,6 +93,7 @@ setup.sh             Installs everything
 doctor.sh            Checks the installation
 .nvmrc               Node LTS version
 tools/<name>/        One folder per tool: README.md and run.sh
+docs/storytelling.md The four-step story loop for scripts
 docs/visual-style.md Lighting, material and camera techniques
 docs/publishing.md   Checklist for publishing a video
 output/              Your renders (not tracked by Git)
