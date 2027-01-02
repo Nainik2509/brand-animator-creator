@@ -4,15 +4,17 @@ Each brand has one private folder with its brief, files, research and videos. An
 
 ## When should I use it?
 
-Before the first piece of work for any business, and again for each new video.
+At the start of every piece of content. The command selects the brand's folder when it exists and creates it when it does not, so it is always safe to run.
 
 ## How do I run it?
 
 ```bash
-./studio brand new "Corner Cafe"
+./studio brand use "Corner Cafe"
 ./studio brand video "Corner Cafe" "Summer menu"
 ./studio brand list
 ```
+
+It prints the folder to work in. Capital letters, accents and punctuation do not matter: `Café Luna` and `cafe luna` are the same brand. Spelling does, so check `list` before you add a name that looks like an existing one.
 
 ## What goes where?
 

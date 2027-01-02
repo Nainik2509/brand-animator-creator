@@ -36,7 +36,7 @@ cd brand-animator-creator
 
 ## How does a reel get made?
 
-1. Create the brand's folder with `./studio brand new`, and fill in its brief.
+1. Select or create the brand's folder with `./studio brand use`, and check its brief.
 2. Write the script with the four-step [story loop](docs/storytelling.md), then split it into scenes.
 3. Pick one tool per scene from the table above, and its look from the [visual style guide](docs/visual-style.md).
 4. Render each scene to its own clip.
@@ -51,7 +51,7 @@ The final file is 1080×1920 at 30 fps, H.264, with 48 kHz stereo sound at about
 
 ### Which businesses can use it?
 
-Any business. Nothing in the studio is tied to one brand or industry. Shops, restaurants, clinics, software companies, schools, trades and charities can use the same tools with their own words, colors, photos and 3D models. Each brand gets its own private folder, and files that any brand can use are kept apart in `common/`. Start one with `./studio brand new "Corner Cafe"`. The [brand folder guide](tools/brand/README.md) shows what goes where.
+Any business. Nothing in the studio is tied to one brand or industry. Shops, restaurants, clinics, software companies, schools, trades and charities can use the same tools with their own words, colors, photos and 3D models. Each brand gets its own private folder, and files that any brand can use are kept apart in `common/`. `./studio brand use "Corner Cafe"` selects the folder, or creates it the first time. The [brand folder guide](tools/brand/README.md) shows what goes where.
 
 ### Can Wan 2.2 run on a Mac with 24 GB of memory?
 
